@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bold Luxurius JPG to PDF Converter</title>
+    <script>
+      window.tailwind = {
+        config: {
+          theme: {
+            extend: {
+              colors: {
+                luxe: {
+                  50: '#fff9fb',
+                  100: '#fde8f0',
+                  200: '#f8bed5',
+                  300: '#f28fb7',
+                  400: '#e65997',
+                  500: '#d8377b',
+                  600: '#bb2467',
+                  700: '#97204f',
+                  800: '#781a3f',
+                  900: '#60142f'
+                }
+              },
+              boxShadow: {
+                luxe: '0 30px 80px rgba(216, 55, 123, 0.25)' 
+              },
+              animation: {
+                float: 'float 8s ease-in-out infinite',
+                shimmer: 'shimmer 2.5s linear infinite',
+                pulseSlow: 'pulse 3s ease-in-out infinite'
+              },
+              keyframes: {
+                float: {
+                  '0%, 100%': { transform: 'translateY(0px)' },
+                  '50%': { transform: 'translateY(-14px)' }
+                },
+                shimmer: {
+                  '0%': { backgroundPosition: '-200% center' },
+                  '100%': { backgroundPosition: '200% center' }
+                }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-H+u0yQf0Y/3CvJYNrNVIbMUfE3Xu1SxU4oFnNV8848N8oQYBWY0Ks2OxEgWw0vM82TeI4djn7XJV7xG4hgzv2Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+      body {
+        background: radial-gradient(circle at top, rgba(255, 255, 255, 0.22), transparent 30%),
+          radial-gradient(circle at right, rgba(255, 255, 255, 0.14), transparent 25%),
+          linear-gradient(135deg, #1f0b24 0%, #33142c 45%, #0a0610 100%);
+      }
+      .glow-ring {
+        filter: drop-shadow(0 0 32px rgba(232, 99, 166, 0.45));
+      }
+      .gradient-shimmer {
+        background: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.55), rgba(255,255,255,0.15));
+        background-size: 200% 100%;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-100 antialiased">
+    <div class="relative isolate overflow-hidden px-4 py-10 sm:px-6 lg:px-8">
+      <div class="absolute inset-0 -z-10 opacity-70" aria-hidden="true">
+        <div class="absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-pink-500/20 blur-3xl"></div>
+        <div class="absolute right-1/4 top-24 h-[260px] w-[260px] rounded-full bg-violet-500/15 blur-3xl"></div>
+      </div>
+
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <section>
+            <p class="inline-flex items-center rounded-full border border-pink-400/50 bg-white/10 px-4 py-2 text-sm font-semibold text-pink-200 shadow-luxe backdrop-blur">
+              Luxurius Edition
+            </p>
+            <h1 class="mt-8 max-w-2xl text-5xl font-extrabold tracking-tight text-white sm:text-6xl">
+              Bold JPG to PDF Converter
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+              Convert your JPGs into a single high-quality PDF with luxurious motion, silky gradients, and instant browser export. Drag, drop, or select images and let Luxurius handle the rest.
+            </p>
+            <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <label for="fileInput" class="inline-flex cursor-pointer items-center justify-center rounded-full bg-luxe-500 px-5 py-3 text-base font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-luxe-400 focus:outline-none focus:ring-2 focus:ring-white/60">
+                Select JPG files
+              </label>
+              <button id="convertButton" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/10 px-5 py-3 text-base font-semibold text-white transition duration-300 hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-pink-300/60">
+                Convert to PDF
+              </button>
+            </div>
+            <p id="statusText" class="mt-6 text-sm text-slate-400"></p>
+          </section>
+
+          <section class="relative rounded-[32px] border border-white/10 bg-slate-950/50 p-8 shadow-luxe backdrop-blur-xl">
+            <div class="absolute inset-x-0 top-0 h-1 rounded-t-3xl bg-gradient-to-r from-pink-500 via-violet-500 to-cyan-400 opacity-80"></div>
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.25em] text-pink-300">Preview</p>
+                <h2 class="mt-2 text-2xl font-semibold text-white">Image gallery</h2>
+              </div>
+              <div class="rounded-full bg-white/10 px-3 py-2 text-xs font-medium text-slate-200">Live</div>
+            </div>
+            <div id="previewGrid" class="mt-8 grid gap-4 sm:grid-cols-2"></div>
+            <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-5">
+              <p class="text-sm text-slate-400">Supported formats: JPG / JPEG. Multiple files are merged into one polished PDF.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <input id="fileInput" type="file" accept="image/jpeg" multiple class="hidden" />
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
